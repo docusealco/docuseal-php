@@ -2,8 +2,6 @@
 
 namespace Docuseal;
 
-use Exception;
-
 class Http {
     private $config;
     private static $BODY_METHODS = ['POST', 'PUT'];
@@ -80,7 +78,7 @@ class Http {
         if ($http_code >= 200 && $http_code < 300) {
             return json_decode($response, true);
         } else {
-            throw new Exception("API Error $http_code: $response");
+            throw new ApiException($http_code, $response);
         }
     }
 }
